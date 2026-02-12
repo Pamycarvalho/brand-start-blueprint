@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitetura Musa — Marca, Conteúdo & Produto</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c1: #1D0515;
+  --c2: #350616;
+  --c3: #550816;
+  --c4: #6A040F;
+  --c5: #940D1B;
+
+  --bg: #0F0610;
+  --surface: rgba(53, 6, 22, 0.25);
+  --surface-hover: rgba(85, 8, 22, 0.2);
+  --surface-solid: #1A0A14;
+  --text: #F2E6EB;
+  --text-soft: #C4A3B0;
+  --text-muted: #7D5A6A;
+  --gold: #D4A574;
+  --gold-soft: rgba(212, 165, 116, 0.15);
+  --border: rgba(148, 13, 27, 0.25);
+  --border-soft: rgba(106, 4, 15, 0.2);
+  --glow: rgba(148, 13, 27, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Manrope', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(85, 8, 22, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(106, 4, 15, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 60px 40px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══ HEADER ═══ */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 64px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border-soft);
+  animation: fadeIn 0.8s ease;
+}
+
+.header-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.header-left h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--c5);
+}
+
+.header-left .tagline {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--text-muted);
+  margin-top: 14px;
+}
+
+.header-right {
+  text-align: right;
+}
+
+.header-right .client {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.header-right .niche {
+  font-size: 12px;
+  color: var(--text-soft);
+  letter-spacing: 0.3px;
+  margin-bottom: 14px;
+}
+
+.header-right .specs {
+  display: flex;
+  gap: 16px;
+  justify-content: flex-end;
+}
+
+.spec {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+}
+
+/* ═══ OWNERSHIP BAR ═══ */
+.owner-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 10px 18px;
+  border-radius: 6px;
+  background: var(--surface);
+  border-left: 2px solid;
+}
+
+.owner-bar.pamy { border-color: var(--c5); }
+.owner-bar.client { border-color: var(--gold); }
+
+.owner-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.owner-bar.pamy .owner-tag { color: var(--c5); }
+.owner-bar.client .owner-tag { color: var(--gold); }
+
+.owner-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ═══ LAYERS ═══ */
+.layer {
+  margin-bottom: 44px;
+  animation: slideUp 0.6s ease both;
+}
+.layer:nth-child(2) { animation-delay: 0.1s; }
+.layer:nth-child(3) { animation-delay: 0.2s; }
+.layer:nth-child(4) { animation-delay: 0.3s; }
+.layer:nth-child(5) { animation-delay: 0.4s; }
+
+.layer-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.layer-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--c5);
+  line-height: 1;
+  min-width: 36px;
+}
+
+.layer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+.layer-timing {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+  letter-spacing: 0.5px;
+}
+
+/* ═══ CARDS ═══ */
+.card-row {
+  display: flex;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 24px 22px;
+  flex: 1;
+  position: relative;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 40px var(--glow);
+}
+
+.card-phase {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.card p {
+  font-size: 12.5px;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.card.core {
+  border-color: var(--c5);
+  background: linear-gradient(135deg, rgba(148, 13, 27, 0.08) 0%, rgba(53, 6, 22, 0.25) 100%);
+}
+
+.card.core::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c5), var(--c4));
+  border-radius: 8px 8px 0 0;
+}
+
+.ia-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  background: var(--gold-soft);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-top: 12px;
+}
+
+.ia-tag::before {
+  content: '◆';
+  font-size: 6px;
+}
+
+/* ═══ CONNECTORS ═══ */
+.h-conn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  flex-shrink: 0;
+}
+
+.h-conn svg {
+  width: 20px;
+  height: 12px;
+}
+
+.v-conn {
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.v-conn svg {
+  width: 12px;
+  height: 28px;
+}
+
+/* ═══ SIDENOTE ═══ */
+.sidenote {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 10px;
+  padding-right: 4px;
+}
+
+/* ═══ DISTRIBUTION ═══ */
+.dist-center {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.dist-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.dist-pills {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.pill {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  padding: 8px 22px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  transition: border-color 0.3s ease;
+}
+
+.pill:hover { border-color: var(--c5); }
+
+/* ═══ UPGRADE ═══ */
+.upgrade-zone {
+  background: linear-gradient(135deg, rgba(212, 165, 116, 0.04) 0%, rgba(148, 13, 27, 0.06) 100%);
+  border: 1px dashed rgba(212, 165, 116, 0.25);
+  border-radius: 10px;
+  padding: 32px;
+  margin-top: 12px;
+}
+
+.upgrade-zone h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.upgrade-zone .hook {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.upgrade-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.upgrade-cell {
+  background: rgba(29, 5, 21, 0.5);
+  border: 1px solid rgba(212, 165, 116, 0.1);
+  border-radius: 6px;
+  padding: 16px 14px;
+}
+
+.upgrade-cell strong {
+  display: block;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.upgrade-cell span {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/* ═══ FOOTER ═══ */
+.footer {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  animation: fadeIn 1s ease 0.6s both;
+}
+
+.footer-text {
+  max-width: 560px;
+}
+
+.footer-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--c5);
+  margin-bottom: 10px;
+}
+
+.footer-text p {
+  font-size: 13.5px;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.footer-text p strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 768px) {
+  .page { padding: 36px 20px 60px; }
+  .header { flex-direction: column; align-items: flex-start; gap: 24px; }
+  .header-right { text-align: left; }
+  .header-right .specs { justify-content: flex-start; }
+  .header-left h1 { font-size: 34px; }
+  .card-row { flex-direction: column; }
+  .h-conn { display: none; }
+  .upgrade-grid { grid-template-columns: 1fr 1fr; }
+  .layer-head { flex-wrap: wrap; }
+  .layer-timing { margin-left: 0; margin-top: 4px; width: 100%; }
+  .footer { flex-direction: column; gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Arquitetura Musa<br><em>Marca, Conteúdo & Produto</em></h1>
+      <div class="tagline">Sistema comercial AI-first · do posicionamento à conversão</div>
+    </div>
+    <div class="header-right">
+      <div class="client">Geovana Roca</div>
+      <div class="niche">Nutricionista · Lipedema & Saúde da Mulher</div>
+      <div class="specs">
+        <span class="spec">40 dias</span>
+        <span class="spec">R$2.500</span>
+        <span class="spec">Brand Start</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ CAMADA 01: INFRAESTRUTURA ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">01</span>
+      <span class="layer-name">Infraestrutura Estratégica</span>
+      <span class="layer-timing">Entrega Pamy · dias 1–15</span>
+    </div>
+
+    <div class="owner-bar pamy">
+      <span class="owner-tag">Pamy entrega</span>
+      <span class="owner-desc">Base estrutural. Fica pausada até que o negócio mude de direção.</span>
+    </div>
+
+    <div class="card-row">
+      <div class="card">
+        <div class="card-phase">Fundação</div>
+        <h3>Raio-X do Negócio & Território</h3>
+        <p>Validação da tese Lipedema/Saúde da Mulher. Mapeamento de lacunas competitivas. Definição do território de autoridade e diferencial clínico real.</p>
+        <span class="ia-tag">Diagnóstico via IA</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card core">
+        <div class="card-phase">Núcleo</div>
+        <h3>Brandbook de Decisão</h3>
+        <p>Identidade verbal + visual. Tom clínico-acolhedor. Narrativa central e proposta de valor. Não é documento decorativo — é a lógica que orienta cada decisão de comunicação e venda.</p>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Comercial</div>
+        <h3>Arquitetura de Ofertas</h3>
+        <p>Serviço principal de acompanhamento + oferta de entrada acessível + rota de expansão futura. Cada produto pensado com lógica de conversão embutida.</p>
+      </div>
+    </div>
+    <div class="sidenote">território validado → posicionamento que separa do mercado genérico</div>
+  </div>
+
+  <div class="v-conn">
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#940D1B" fill-opacity="0.3"/></svg>
+  </div>
+
+  <!-- ═══ CAMADA 02: ENGENHARIA ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">02</span>
+      <span class="layer-name">Engenharia de Comunicação</span>
+      <span class="layer-timing">Entrega Pamy · dias 10–30</span>
+    </div>
+
+    <div class="owner-bar pamy">
+      <span class="owner-tag">Pamy entrega</span>
+      <span class="owner-desc">Posicionamento traduzido em sistema operacional de conteúdo.</span>
+    </div>
+
+    <div class="card-row">
+      <div class="card">
+        <div class="card-phase">Linguagem</div>
+        <h3>Eixos Narrativos & Formato Assinatura</h3>
+        <p>Os territórios temáticos que só a Geovana domina. Definição do formato autoral: documental clínico, série de acolhimento, bastidores de consultório — o que se torna reconhecível.</p>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card core">
+        <div class="card-phase">Motor Central</div>
+        <h3>Estratégia de Conteúdo</h3>
+        <p>Cruzamento inteligente entre eixos narrativos, formatos e ofertas. Repositório estruturado de ideias com intenção de conversão. Ela nunca mais improvisa pauta.</p>
+        <span class="ia-tag">Geração via IA</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Ritmo</div>
+        <h3>Calendário de Conteúdo</h3>
+        <p>Frequência, formato e canal definidos — calibrados pra rotina de consultório. Não é lista de tarefas. É a inteligência que organiza o que sai, quando e por quê.</p>
+      </div>
+    </div>
+
+    <div class="card-row" style="margin-top: 14px;">
+      <div class="card" style="flex: 0 0 calc(33.33% - 9px);">
+        <div class="card-phase">Conversão</div>
+        <h3>Protocolo de Abordagem Comercial</h3>
+        <p>Roteiros de venda, mapa de objeções, análise de mensagens reais. A Geovana aplica direto na conversa com pacientes interessadas.</p>
+      </div>
+    </div>
+    <div class="sidenote">a lógica que gera o conteúdo, não o conteúdo avulso — autonomia, não dependência</div>
+  </div>
+
+  <div class="v-conn">
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#940D1B" fill-opacity="0.3"/></svg>
+  </div>
+
+  <!-- ═══ CAMADA 03: OPERAÇÃO AUTÔNOMA ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">03</span>
+      <span class="layer-name">Operação Autônoma</span>
+      <span class="layer-timing">Geovana opera · pós-entrega</span>
+    </div>
+
+    <div class="owner-bar client">
+      <span class="owner-tag">Geovana opera</span>
+      <span class="owner-desc">Sistema montado. Execução independente com estrutura inteligente.</span>
+    </div>
+
+    <div class="card-row">
+      <div class="card">
+        <div class="card-phase">Criação</div>
+        <h3>Consulta a Estratégia → Grava</h3>
+        <p>Sem improvisar pauta. A estratégia de conteúdo já tem as ideias estruturadas. Ela escolhe, adapta ao momento e produz.</p>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#D4A574" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Captação</div>
+        <h3>Automação de Entrada</h3>
+        <p>Captura de lead, entrega de material, triagem automática via DM. Bônus configurado pela Pamy dentro do Brand Start.</p>
+        <span class="ia-tag">Automação ativa</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#D4A574" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Fechamento</div>
+        <h3>Protocolo na Conversa Real</h3>
+        <p>Aplica os roteiros e técnicas de contorno de objeção direto no atendimento com pacientes que demonstraram interesse.</p>
+      </div>
+    </div>
+
+    <div class="v-conn">
+      <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#D4A574" fill-opacity="0.3"/></svg>
+    </div>
+
+    <div class="dist-center">
+      <div class="dist-label">Canais de Distribuição</div>
+      <div class="dist-pills">
+        <span class="pill">Instagram</span>
+        <span class="pill">TikTok</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="v-conn">
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#D4A574" fill-opacity="0.3"/></svg>
+  </div>
+
+  <!-- ═══ CAMADA 04: ACELERAÇÃO ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">↑</span>
+      <span class="layer-name">Aceleração Inteligente</span>
+      <span class="layer-timing">Growth Intelligence · próximo nível</span>
+    </div>
+
+    <div class="upgrade-zone">
+      <h3>Growth Intelligence</h3>
+      <div class="hook">"O sistema já roda. Agora ele pode aprender sozinho e escalar sem você fazer mais."</div>
+      <div class="upgrade-grid">
+        <div class="upgrade-cell">
+          <strong>Agente IA</strong>
+          <span>Calendário gerado automaticamente a partir da Estratégia de Conteúdo</span>
+        </div>
+        <div class="upgrade-cell">
+          <strong>Curadoria</strong>
+          <span>Acompanhamento quinzenal com ajustes estratégicos em tempo real</span>
+        </div>
+        <div class="upgrade-cell">
+          <strong>Produto Digital</strong>
+          <span>Lançamento do infoproduto desenhado na Arquitetura de Ofertas</span>
+        </div>
+        <div class="upgrade-cell">
+          <strong>CRM Inteligente</strong>
+          <span>Automação avançada e gestão preditiva de leads</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <div class="footer">
+    <div class="footer-text">
+      <div class="footer-label">A diferença deste modelo</div>
+      <p>Este não é um sistema que precisa de quem criou para continuar funcionando. É um <strong>sistema autônomo</strong> — a inteligência é construída e entregue. A cliente sai operando com independência real. Mais escalável para quem entrega, mais estratégico para quem recebe.</p>
+    </div>
+    <div class="footer-brand">Musa Editz AI</div>
+  </div>
+
+</div>
+
+</body>
+</html>
