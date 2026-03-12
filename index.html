@@ -3,28 +3,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arquitetura Musa — Marca, Conteúdo & Produto</title>
+<title>Método IA para Negócios — Workshop AI-First</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Manrope:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --c1: #1D0515;
-  --c2: #350616;
-  --c3: #550816;
-  --c4: #6A040F;
-  --c5: #940D1B;
+  --c1: #050D1A;
+  --c2: #061835;
+  --c3: #082B55;
+  --c4: #0A3D75;
+  --c5: #1060A8;
 
-  --bg: #0F0610;
-  --surface: rgba(53, 6, 22, 0.25);
-  --surface-hover: rgba(85, 8, 22, 0.2);
-  --surface-solid: #1A0A14;
-  --text: #F2E6EB;
-  --text-soft: #C4A3B0;
-  --text-muted: #7D5A6A;
-  --gold: #D4A574;
-  --gold-soft: rgba(212, 165, 116, 0.15);
-  --border: rgba(148, 13, 27, 0.25);
-  --border-soft: rgba(106, 4, 15, 0.2);
-  --glow: rgba(148, 13, 27, 0.08);
+  --bg: #060810;
+  --surface: rgba(8, 24, 52, 0.3);
+  --surface-hover: rgba(10, 38, 80, 0.25);
+  --surface-solid: #080D1A;
+  --text: #E6EEF5;
+  --text-soft: #8AABCF;
+  --text-muted: #3D6080;
+  --gold: #5BBFFF;
+  --gold-soft: rgba(91, 191, 255, 0.12);
+  --border: rgba(16, 96, 168, 0.3);
+  --border-soft: rgba(10, 61, 117, 0.25);
+  --glow: rgba(16, 96, 168, 0.1);
+  --accent: #00E5FF;
+  --accent-soft: rgba(0, 229, 255, 0.08);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -43,8 +45,8 @@ body::before {
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
   background:
-    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(85, 8, 22, 0.12) 0%, transparent 60%),
-    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(106, 4, 15, 0.08) 0%, transparent 60%);
+    radial-gradient(ellipse 80% 50% at 20% 10%, rgba(8, 43, 85, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 90%, rgba(0, 229, 255, 0.04) 0%, transparent 60%);
   pointer-events: none;
   z-index: 0;
 }
@@ -127,7 +129,41 @@ body::before {
   border-radius: 3px;
 }
 
-/* ═══ OWNERSHIP BAR ═══ */
+/* ═══ METODOLOGIA OVERVIEW ═══ */
+.overview-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.overview-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 10px 18px;
+  flex: 1;
+  min-width: 180px;
+}
+
+.overview-pill .num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.overview-pill .label {
+  font-size: 11px;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+/* ═══ OWNER BAR ═══ */
 .owner-bar {
   display: flex;
   align-items: center;
@@ -139,8 +175,8 @@ body::before {
   border-left: 2px solid;
 }
 
-.owner-bar.pamy { border-color: var(--c5); }
-.owner-bar.client { border-color: var(--gold); }
+.owner-bar.workshop { border-color: var(--c5); }
+.owner-bar.aplicacao { border-color: var(--accent); }
 
 .owner-tag {
   font-family: 'Space Mono', monospace;
@@ -150,8 +186,8 @@ body::before {
   font-weight: 700;
 }
 
-.owner-bar.pamy .owner-tag { color: var(--c5); }
-.owner-bar.client .owner-tag { color: var(--gold); }
+.owner-bar.workshop .owner-tag { color: var(--c5); }
+.owner-bar.aplicacao .owner-tag { color: var(--accent); }
 
 .owner-desc {
   font-size: 12px;
@@ -252,7 +288,7 @@ body::before {
 
 .card.core {
   border-color: var(--c5);
-  background: linear-gradient(135deg, rgba(148, 13, 27, 0.08) 0%, rgba(53, 6, 22, 0.25) 100%);
+  background: linear-gradient(135deg, rgba(16, 96, 168, 0.1) 0%, rgba(8, 24, 52, 0.3) 100%);
 }
 
 .card.core::before {
@@ -260,8 +296,13 @@ body::before {
   position: absolute;
   top: 0; left: 0; right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--c5), var(--c4));
+  background: linear-gradient(90deg, var(--c5), var(--accent));
   border-radius: 8px 8px 0 0;
+}
+
+.card.accent-card {
+  border-color: rgba(0, 229, 255, 0.25);
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.04) 0%, rgba(8, 24, 52, 0.3) 100%);
 }
 
 .ia-tag {
@@ -282,6 +323,11 @@ body::before {
 .ia-tag::before {
   content: '◆';
   font-size: 6px;
+}
+
+.ia-tag.vibe {
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* ═══ CONNECTORS ═══ */
@@ -339,6 +385,7 @@ body::before {
   display: flex;
   gap: 10px;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .pill {
@@ -355,16 +402,16 @@ body::before {
 
 .pill:hover { border-color: var(--c5); }
 
-/* ═══ UPGRADE ═══ */
-.upgrade-zone {
-  background: linear-gradient(135deg, rgba(212, 165, 116, 0.04) 0%, rgba(148, 13, 27, 0.06) 100%);
-  border: 1px dashed rgba(212, 165, 116, 0.25);
+/* ═══ RESULTADO ZONE ═══ */
+.resultado-zone {
+  background: linear-gradient(135deg, rgba(91, 191, 255, 0.04) 0%, rgba(16, 96, 168, 0.08) 100%);
+  border: 1px dashed rgba(91, 191, 255, 0.2);
   border-radius: 10px;
   padding: 32px;
   margin-top: 12px;
 }
 
-.upgrade-zone h3 {
+.resultado-zone h3 {
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
   font-weight: 400;
@@ -372,27 +419,27 @@ body::before {
   margin-bottom: 4px;
 }
 
-.upgrade-zone .hook {
+.resultado-zone .hook {
   font-size: 12px;
   color: var(--text-muted);
   font-style: italic;
   margin-bottom: 20px;
 }
 
-.upgrade-grid {
+.resultado-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 12px;
 }
 
-.upgrade-cell {
-  background: rgba(29, 5, 21, 0.5);
-  border: 1px solid rgba(212, 165, 116, 0.1);
+.resultado-cell {
+  background: rgba(5, 13, 26, 0.6);
+  border: 1px solid rgba(91, 191, 255, 0.1);
   border-radius: 6px;
   padding: 16px 14px;
 }
 
-.upgrade-cell strong {
+.resultado-cell strong {
   display: block;
   font-family: 'Space Mono', monospace;
   font-size: 9px;
@@ -403,7 +450,7 @@ body::before {
   font-weight: 400;
 }
 
-.upgrade-cell span {
+.resultado-cell span {
   font-size: 12px;
   color: var(--text-soft);
   line-height: 1.5;
@@ -471,10 +518,11 @@ body::before {
   .header-left h1 { font-size: 34px; }
   .card-row { flex-direction: column; }
   .h-conn { display: none; }
-  .upgrade-grid { grid-template-columns: 1fr 1fr; }
+  .resultado-grid { grid-template-columns: 1fr 1fr; }
   .layer-head { flex-wrap: wrap; }
   .layer-timing { margin-left: 0; margin-top: 4px; width: 100%; }
   .footer { flex-direction: column; gap: 24px; }
+  .overview-bar { flex-direction: column; }
 }
 </style>
 </head>
@@ -485,210 +533,327 @@ body::before {
   <!-- ═══ HEADER ═══ -->
   <header class="header">
     <div class="header-left">
-      <h1>Arquitetura Musa<br><em>Marca, Conteúdo & Produto</em></h1>
-      <div class="tagline">Sistema comercial AI-first · do posicionamento à conversão</div>
+      <h1>Método IA<br><em>para Negócios</em></h1>
+      <div class="tagline">Workshop AI-First · da automação à vantagem competitiva real</div>
     </div>
     <div class="header-right">
-      <div class="client">Geovana Roca</div>
-      <div class="niche">Nutricionista · Lipedema & Saúde da Mulher</div>
+      <div class="client">Pamycarvalho</div>
+      <div class="niche">Estrategista de IA · Negócios Inteligentes & Economia Digital</div>
       <div class="specs">
-        <span class="spec">40 dias</span>
-        <span class="spec">R$2.500</span>
-        <span class="spec">Brand Start</span>
+        <span class="spec">Workshop</span>
+        <span class="spec">AI-First</span>
+        <span class="spec">Brand Blueprint</span>
       </div>
     </div>
   </header>
 
-  <!-- ═══ CAMADA 01: INFRAESTRUTURA ═══ -->
+  <!-- ═══ OVERVIEW ═══ -->
+  <div class="overview-bar">
+    <div class="overview-pill">
+      <span class="num">5</span>
+      <span class="label">Módulos<br>Estruturados</span>
+    </div>
+    <div class="overview-pill">
+      <span class="num">LLM</span>
+      <span class="label">Modelos de<br>Linguagem Aplicados</span>
+    </div>
+    <div class="overview-pill">
+      <span class="num">0</span>
+      <span class="label">Formação técnica<br>necessária</span>
+    </div>
+    <div class="overview-pill">
+      <span class="num">∞</span>
+      <span class="label">Escala sem<br>contratar mais</span>
+    </div>
+  </div>
+
+  <!-- ═══ MÓDULO 01: INFRAESTRUTURA IA ═══ -->
   <div class="layer">
     <div class="layer-head">
       <span class="layer-num">01</span>
-      <span class="layer-name">Infraestrutura Estratégica</span>
-      <span class="layer-timing">Entrega Pamy · dias 1–15</span>
+      <span class="layer-name">Infraestrutura de IA</span>
+      <span class="layer-timing">Módulo 1 · Base do sistema</span>
     </div>
 
-    <div class="owner-bar pamy">
-      <span class="owner-tag">Pamy entrega</span>
-      <span class="owner-desc">Base estrutural. Fica pausada até que o negócio mude de direção.</span>
+    <div class="owner-bar workshop">
+      <span class="owner-tag">Fundação</span>
+      <span class="owner-desc">Você monta a espinha dorsal operacional antes de criar qualquer conteúdo.</span>
     </div>
 
     <div class="card-row">
       <div class="card">
-        <div class="card-phase">Fundação</div>
-        <h3>Raio-X do Negócio & Território</h3>
-        <p>Validação da tese Lipedema/Saúde da Mulher. Mapeamento de lacunas competitivas. Definição do território de autoridade e diferencial clínico real.</p>
-        <span class="ia-tag">Diagnóstico via IA</span>
+        <div class="card-phase">Sistemas</div>
+        <h3>Configuração de LLMs</h3>
+        <p>Escolha, configuração e orquestração de modelos de linguagem para o seu nicho. Sem código. Sem formação técnica. Você define a lógica — a IA executa.</p>
+        <span class="ia-tag">ChatGPT · Claude · Gemini</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
       <div class="card core">
-        <div class="card-phase">Núcleo</div>
-        <h3>Brandbook de Decisão</h3>
-        <p>Identidade verbal + visual. Tom clínico-acolhedor. Narrativa central e proposta de valor. Não é documento decorativo — é a lógica que orienta cada decisão de comunicação e venda.</p>
+        <div class="card-phase">Núcleo Operacional</div>
+        <h3>Funcionários Virtuais com IA</h3>
+        <p>Criação de agentes especializados que executam rotinas: atendimento, triagem de leads, geração de conteúdo, respostas padronizadas. Um exército digital trabalhando 24/7 pelo seu negócio.</p>
+        <span class="ia-tag">Automação via IA</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
       <div class="card">
-        <div class="card-phase">Comercial</div>
-        <h3>Arquitetura de Ofertas</h3>
-        <p>Serviço principal de acompanhamento + oferta de entrada acessível + rota de expansão futura. Cada produto pensado com lógica de conversão embutida.</p>
+        <div class="card-phase">Operações</div>
+        <h3>Automação de Rotinas Operacionais</h3>
+        <p>Mapeamento de processos repetitivos e substituição por fluxos automatizados. Redução de custo operacional sem reduzir qualidade de entrega.</p>
+        <span class="ia-tag">Fluxos Inteligentes</span>
       </div>
     </div>
-    <div class="sidenote">território validado → posicionamento que separa do mercado genérico</div>
+    <div class="sidenote">sistema rodando antes de você aparecer — eficiência que libera tempo estratégico</div>
   </div>
 
   <div class="v-conn">
-    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#940D1B" fill-opacity="0.3"/></svg>
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#1060A8" fill-opacity="0.3"/></svg>
   </div>
 
-  <!-- ═══ CAMADA 02: ENGENHARIA ═══ -->
+  <!-- ═══ MÓDULO 02: AUTORIDADE DIGITAL ═══ -->
   <div class="layer">
     <div class="layer-head">
       <span class="layer-num">02</span>
-      <span class="layer-name">Engenharia de Comunicação</span>
-      <span class="layer-timing">Entrega Pamy · dias 10–30</span>
+      <span class="layer-name">Autoridade & Marca Pessoal</span>
+      <span class="layer-timing">Módulo 2 · Posicionamento digital</span>
     </div>
 
-    <div class="owner-bar pamy">
-      <span class="owner-tag">Pamy entrega</span>
-      <span class="owner-desc">Posicionamento traduzido em sistema operacional de conteúdo.</span>
+    <div class="owner-bar workshop">
+      <span class="owner-tag">Estratégia</span>
+      <span class="owner-desc">LLMs como motor de geração de autoridade na economia digital.</span>
     </div>
 
     <div class="card-row">
       <div class="card">
-        <div class="card-phase">Linguagem</div>
-        <h3>Eixos Narrativos & Formato Assinatura</h3>
-        <p>Os territórios temáticos que só a Geovana domina. Definição do formato autoral: documental clínico, série de acolhimento, bastidores de consultório — o que se torna reconhecível.</p>
+        <div class="card-phase">Posicionamento</div>
+        <h3>Marca Pessoal AI-Driven</h3>
+        <p>Definição de território de autoridade, narrativa central e diferencial. A IA analisa o mercado, você valida a estratégia. Posicionamento construído com dados, não intuição.</p>
+        <span class="ia-tag">Análise de Mercado via IA</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
       <div class="card core">
-        <div class="card-phase">Motor Central</div>
-        <h3>Estratégia de Conteúdo</h3>
-        <p>Cruzamento inteligente entre eixos narrativos, formatos e ofertas. Repositório estruturado de ideias com intenção de conversão. Ela nunca mais improvisa pauta.</p>
-        <span class="ia-tag">Geração via IA</span>
+        <div class="card-phase">Motor de Autoridade</div>
+        <h3>Geração de Autoridade via LLMs</h3>
+        <p>Uso estratégico de modelos de linguagem para produzir conteúdo técnico, artigos, scripts e argumentos que consolidam você como referência no nicho — em escala e velocidade impossíveis manualmente.</p>
+        <span class="ia-tag">LLMs em Produção</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#940D1B" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
       <div class="card">
-        <div class="card-phase">Ritmo</div>
-        <h3>Calendário de Conteúdo</h3>
-        <p>Frequência, formato e canal definidos — calibrados pra rotina de consultório. Não é lista de tarefas. É a inteligência que organiza o que sai, quando e por quê.</p>
+        <div class="card-phase">Presença</div>
+        <h3>Consolidação na Economia Digital</h3>
+        <p>Estratégia de presença multicanal com identidade coesa. A marca pessoal se torna o principal ativo do negócio — reconhecida, confiável e escalável.</p>
       </div>
     </div>
-
-    <div class="card-row" style="margin-top: 14px;">
-      <div class="card" style="flex: 0 0 calc(33.33% - 9px);">
-        <div class="card-phase">Conversão</div>
-        <h3>Protocolo de Abordagem Comercial</h3>
-        <p>Roteiros de venda, mapa de objeções, análise de mensagens reais. A Geovana aplica direto na conversa com pacientes interessadas.</p>
-      </div>
-    </div>
-    <div class="sidenote">a lógica que gera o conteúdo, não o conteúdo avulso — autonomia, não dependência</div>
+    <div class="sidenote">autoridade gerada por sistema — não por esforço manual e constante</div>
   </div>
 
   <div class="v-conn">
-    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#940D1B" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#940D1B" fill-opacity="0.3"/></svg>
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#1060A8" fill-opacity="0.3"/></svg>
   </div>
 
-  <!-- ═══ CAMADA 03: OPERAÇÃO AUTÔNOMA ═══ -->
+  <!-- ═══ MÓDULO 03: CAPTAÇÃO & OFERTAS ═══ -->
   <div class="layer">
     <div class="layer-head">
       <span class="layer-num">03</span>
-      <span class="layer-name">Operação Autônoma</span>
-      <span class="layer-timing">Geovana opera · pós-entrega</span>
+      <span class="layer-name">Captação & Construção de Ofertas</span>
+      <span class="layer-timing">Módulo 3 · Receita previsível</span>
     </div>
 
-    <div class="owner-bar client">
-      <span class="owner-tag">Geovana opera</span>
-      <span class="owner-desc">Sistema montado. Execução independente com estrutura inteligente.</span>
+    <div class="owner-bar workshop">
+      <span class="owner-tag">Conversão</span>
+      <span class="owner-desc">Leads qualificados entrando e ofertas construídas sobre dados reais de mercado.</span>
     </div>
 
     <div class="card-row">
-      <div class="card">
-        <div class="card-phase">Criação</div>
-        <h3>Consulta a Estratégia → Grava</h3>
-        <p>Sem improvisar pauta. A estratégia de conteúdo já tem as ideias estruturadas. Ela escolhe, adapta ao momento e produz.</p>
+      <div class="card accent-card">
+        <div class="card-phase">Canal Principal</div>
+        <h3>Captação de Leads via WhatsApp</h3>
+        <p>Estrutura de entrada automatizada pelo canal com maior taxa de abertura do Brasil. Fluxos de qualificação, sequências de nutrição e triagem inteligente sem intervenção manual.</p>
+        <span class="ia-tag vibe">WhatsApp + IA Ativo</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#D4A574" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
-      <div class="card">
-        <div class="card-phase">Captação</div>
-        <h3>Automação de Entrada</h3>
-        <p>Captura de lead, entrega de material, triagem automática via DM. Bônus configurado pela Pamy dentro do Brand Start.</p>
-        <span class="ia-tag">Automação ativa</span>
+      <div class="card core">
+        <div class="card-phase">Inteligência de Oferta</div>
+        <h3>Ofertas Baseadas em Dados Reais</h3>
+        <p>IA analisa dados do mercado, conversas com clientes, objeções reais e tendências para construir ofertas com proposta de valor precisa. Não é chute — é leitura de mercado em tempo real.</p>
+        <span class="ia-tag">Dados → Decisão</span>
       </div>
 
       <div class="h-conn">
-        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#D4A574" fill-opacity="0.4"/></svg>
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#1060A8" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#1060A8" fill-opacity="0.5"/></svg>
       </div>
 
       <div class="card">
         <div class="card-phase">Fechamento</div>
-        <h3>Protocolo na Conversa Real</h3>
-        <p>Aplica os roteiros e técnicas de contorno de objeção direto no atendimento com pacientes que demonstraram interesse.</p>
+        <h3>Protocolo de Venda Inteligente</h3>
+        <p>Roteiros otimizados por IA com mapa de objeções e respostas estruturadas. O protocolo aprende com cada conversa e melhora continuamente a taxa de conversão.</p>
+      </div>
+    </div>
+    <div class="sidenote">leads qualificados entrando em piloto automático — conversa humana só no momento certo</div>
+  </div>
+
+  <div class="v-conn">
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.25"/><polygon points="3,22 6,28 9,22" fill="#00E5FF" fill-opacity="0.25"/></svg>
+  </div>
+
+  <!-- ═══ MÓDULO 04: VIBE MARKETING & VIBE CODING ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">04</span>
+      <span class="layer-name">Vibe Marketing & Vibe Coding</span>
+      <span class="layer-timing">Módulo 4 · Produção acelerada</span>
+    </div>
+
+    <div class="owner-bar aplicacao">
+      <span class="owner-tag">Execução</span>
+      <span class="owner-desc">Você produz em velocidade de agência com estrutura de solopreneur inteligente.</span>
+    </div>
+
+    <div class="card-row">
+      <div class="card">
+        <div class="card-phase">Conteúdo</div>
+        <h3>Vibe Marketing</h3>
+        <p>Produção acelerada de conteúdo multicanal com IA como co-criadora. Textos, roteiros, legendas, e-mails e posts gerados em fração do tempo. A sua voz, amplificada por sistema.</p>
+        <span class="ia-tag vibe">Produção Multicanal</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#00E5FF" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card core">
+        <div class="card-phase">Tecnologia Acessível</div>
+        <h3>Vibe Coding</h3>
+        <p>Criação de ferramentas, automações e mini-sistemas usando linguagem natural — sem escrever uma linha de código. Você descreve o que precisa, a IA constrói. Autonomia técnica real para quem não é dev.</p>
+        <span class="ia-tag vibe">Zero Código · IA Constrói</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.4"/><polygon points="14,3 20,6 14,9" fill="#00E5FF" fill-opacity="0.4"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Dados</div>
+        <h3>Dashboards Interativos de Métricas</h3>
+        <p>Análise de performance com painéis criados pela própria IA. Você visualiza o que está funcionando, o que cortar e onde dobrar a aposta — sem planilha, sem analista.</p>
+        <span class="ia-tag">Análise em Tempo Real</span>
       </div>
     </div>
 
     <div class="v-conn">
-      <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#D4A574" fill-opacity="0.3"/></svg>
+      <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#00E5FF" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#00E5FF" fill-opacity="0.3"/></svg>
     </div>
 
     <div class="dist-center">
       <div class="dist-label">Canais de Distribuição</div>
       <div class="dist-pills">
         <span class="pill">Instagram</span>
+        <span class="pill">WhatsApp</span>
+        <span class="pill">YouTube</span>
+        <span class="pill">LinkedIn</span>
         <span class="pill">TikTok</span>
+        <span class="pill">E-mail</span>
       </div>
     </div>
+
+    <div class="sidenote">você no comando estratégico — a IA no operacional</div>
   </div>
 
   <div class="v-conn">
-    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#D4A574" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#D4A574" fill-opacity="0.3"/></svg>
+    <svg viewBox="0 0 12 28"><line x1="6" y1="0" x2="6" y2="22" stroke="#5BBFFF" stroke-width="0.8" stroke-opacity="0.3"/><polygon points="3,22 6,28 9,22" fill="#5BBFFF" fill-opacity="0.3"/></svg>
   </div>
 
-  <!-- ═══ CAMADA 04: ACELERAÇÃO ═══ -->
+  <!-- ═══ MÓDULO 05: NEGÓCIO INTELIGENTE ═══ -->
+  <div class="layer">
+    <div class="layer-head">
+      <span class="layer-num">05</span>
+      <span class="layer-name">Negócio Inteligente & Escalável</span>
+      <span class="layer-timing">Módulo 5 · Resultado final</span>
+    </div>
+
+    <div class="owner-bar aplicacao">
+      <span class="owner-tag">Resultado</span>
+      <span class="owner-desc">O sistema completo rodando. Custos otimizados, conversão maximizada, marca consolidada.</span>
+    </div>
+
+    <div class="card-row">
+      <div class="card">
+        <div class="card-phase">Eficiência</div>
+        <h3>Redução de Custos com IA</h3>
+        <p>Mapeamento e substituição estratégica de custos operacionais por IA. O negócio fica mais leve, a margem cresce sem precisar aumentar preço ou volume de trabalho.</p>
+        <span class="ia-tag">Otimização de Custos</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#5BBFFF" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#5BBFFF" fill-opacity="0.5"/></svg>
+      </div>
+
+      <div class="card core">
+        <div class="card-phase">Crescimento</div>
+        <h3>Otimização de Conversão</h3>
+        <p>IA analisa o funil completo — do primeiro contato ao fechamento. Identifica gargalos, testa variações e ajusta automaticamente. Mais vendas com o mesmo volume de leads.</p>
+        <span class="ia-tag">Funil Inteligente</span>
+      </div>
+
+      <div class="h-conn">
+        <svg viewBox="0 0 20 12"><line x1="0" y1="6" x2="14" y2="6" stroke="#5BBFFF" stroke-width="0.8" stroke-opacity="0.5"/><polygon points="14,3 20,6 14,9" fill="#5BBFFF" fill-opacity="0.5"/></svg>
+      </div>
+
+      <div class="card">
+        <div class="card-phase">Marca</div>
+        <h3>Consolidação da Marca Pessoal</h3>
+        <p>Presença consistente, autoridade construída por sistema, reputação digital que trabalha enquanto você dorme. O maior ativo do negócio moderno é a marca de quem está por trás dele.</p>
+      </div>
+    </div>
+    <div class="sidenote">um negócio que usa IA como vantagem competitiva real — não como ferramenta isolada</div>
+  </div>
+
+  <!-- ═══ RESULTADO FINAL ═══ -->
   <div class="layer">
     <div class="layer-head">
       <span class="layer-num">↑</span>
-      <span class="layer-name">Aceleração Inteligente</span>
-      <span class="layer-timing">Growth Intelligence · próximo nível</span>
+      <span class="layer-name">O que você sai com tudo isso</span>
+      <span class="layer-timing">Transformação · Resultado tangível</span>
     </div>
 
-    <div class="upgrade-zone">
-      <h3>Growth Intelligence</h3>
-      <div class="hook">"O sistema já roda. Agora ele pode aprender sozinho e escalar sem você fazer mais."</div>
-      <div class="upgrade-grid">
-        <div class="upgrade-cell">
-          <strong>Agente IA</strong>
-          <span>Calendário gerado automaticamente a partir da Estratégia de Conteúdo</span>
+    <div class="resultado-zone">
+      <h3>Negócio AI-First em Operação</h3>
+      <div class="hook">"Você não apenas aprende sobre IA — você sai com um negócio inteligente configurado, rodando e pronto pra escalar."</div>
+      <div class="resultado-grid">
+        <div class="resultado-cell">
+          <strong>Sistema Autônomo</strong>
+          <span>Funcionários virtuais e automações operando 24/7 sem depender de você para cada tarefa</span>
         </div>
-        <div class="upgrade-cell">
-          <strong>Curadoria</strong>
-          <span>Acompanhamento quinzenal com ajustes estratégicos em tempo real</span>
+        <div class="resultado-cell">
+          <strong>Autoridade Digital</strong>
+          <span>Marca pessoal posicionada e conteúdo produzido em escala com consistência e velocidade</span>
         </div>
-        <div class="upgrade-cell">
-          <strong>Produto Digital</strong>
-          <span>Lançamento do infoproduto desenhado na Arquitetura de Ofertas</span>
+        <div class="resultado-cell">
+          <strong>Captação Contínua</strong>
+          <span>Pipeline de leads funcionando via WhatsApp com qualificação e nutrição automatizadas</span>
         </div>
-        <div class="upgrade-cell">
-          <strong>CRM Inteligente</strong>
-          <span>Automação avançada e gestão preditiva de leads</span>
+        <div class="resultado-cell">
+          <strong>Vantagem Competitiva</strong>
+          <span>Você opera com a capacidade de uma equipe inteira ao custo de ferramentas acessíveis</span>
         </div>
       </div>
     </div>
@@ -697,10 +862,10 @@ body::before {
   <!-- ═══ FOOTER ═══ -->
   <div class="footer">
     <div class="footer-text">
-      <div class="footer-label">A diferença deste modelo</div>
-      <p>Este não é um sistema que precisa de quem criou para continuar funcionando. É um <strong>sistema autônomo</strong> — a inteligência é construída e entregue. A cliente sai operando com independência real. Mais escalável para quem entrega, mais estratégico para quem recebe.</p>
+      <div class="footer-label">A diferença desta metodologia</div>
+      <p>Este não é um curso sobre IA — é um <strong>sistema operacional para negócios inteligentes</strong>. Cada módulo entrega uma peça funcional. Ao final, você tem uma estrutura completa rodando: funcionários virtuais, captação automatizada, conteúdo em escala e métricas em tempo real. <strong>IA como vantagem competitiva real, não como conceito.</strong></p>
     </div>
-    <div class="footer-brand">Musa Editz AI</div>
+    <div class="footer-brand">Pamycarvalho</div>
   </div>
 
 </div>
